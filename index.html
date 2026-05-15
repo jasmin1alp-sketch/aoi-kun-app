@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>あおいくんののりものさんすう</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- イントロ画面 -->
+<div class="intro-screen" id="introScreen">
+  <div class="intro-title-box">
+    <div class="intro-for">🌟 あおいくん だけの 🌟</div>
+    <div class="intro-name-big">あおいくん</div>
+    <div class="intro-sub">🚗 のりもの さんすう 🚂</div>
+  </div>
+  <div class="intro-deco-cars">
+    <span>🚗</span><span>🚌</span><span>🚂</span><span>✈️</span><span>🚀</span>
+  </div>
+  <button class="start-btn-big" onclick="startGame()">🚀 スタート！</button>
+  <div class="intro-best" id="introBest">🌱 はじめてのちょうせん！</div>
+  <div class="intro-tagline">たのしく かんがえよう！</div>
+</div>
+
+<!-- れんぞくバナー -->
+<div class="streak-banner" id="streakBanner">
+  <span class="streak-banner-emoji" id="streakEmoji">🔥</span>
+  <div class="streak-banner-text" id="streakText">すごいぞ あおいくん！</div>
+</div>
+
+<!-- 背景 -->
+<div class="sky-layer">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+</div>
+<span class="sky-vehicle sky-v1">✈️</span>
+<span class="sky-vehicle sky-v2">🚁</span>
+<span class="sky-vehicle sky-v3">🚀</span>
+<div class="road-layer"></div>
+<span class="road-car">🚗</span>
+
+<div class="container">
+
+  <!-- あおいくんへのメッセージ -->
+  <div class="message-banner">
+    <span class="message-icon">🚂</span>
+    <div class="message-text">
+      <span>あおいくん</span>へ！のりものたちと いっしょに さんすう がんばろう！🚀
+    </div>
+  </div>
+
+  <!-- ヘッダー -->
+  <div class="header">
+    <span class="header-title">🚗 のりもの さんすう 🚂</span>
+    <span class="header-divider">|</span>
+    <span class="header-name">あおいくん</span>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔊</button>
+  </div>
+
+  <!-- スコア -->
+  <div class="scoreboard">
+    <div class="score-box">
+      <div class="score-label">⭐ てんすう</div>
+      <div class="score-value pts" id="scoreDisplay">0</div>
+    </div>
+    <div class="score-box">
+      <div class="score-label">✅ せいかい</div>
+      <div class="score-value cor" id="correctDisplay">0</div>
+    </div>
+    <div class="score-box">
+      <div class="score-label">🔥 れんぞく</div>
+      <div class="score-value str" id="streakDisplay">0</div>
+    </div>
+  </div>
+
+  <!-- 難易度バー -->
+  <div class="diff-row">
+    <span class="diff-label" id="diffLabel">🌱 1〜5</span>
+    <div class="diff-step s1" id="ds1"></div>
+    <div class="diff-step s2" id="ds2"></div>
+    <div class="diff-step s3" id="ds3"></div>
+    <div class="diff-step s4" id="ds4"></div>
+    <div class="diff-step s5" id="ds5"></div>
+    <span class="diff-label">🏆 1〜100</span>
+    <button class="easy-btn" onclick="restartGame()">🌱 かんたんに<br>もどる</button>
+  </div>
+
+  <!-- プログレス -->
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    <span class="progress-car" id="progressCar" style="left:0">🚗</span>
+  </div>
+  <div class="progress-text" id="progressText">もんだい 1 / 10</div>
+
+  <!-- 問題カード -->
+  <div class="question-card" id="questionCard">
+    <span class="card-deco tl">🚗</span>
+    <span class="card-deco tr">✈️</span>
+    <span class="card-deco bl">🚂</span>
+    <span class="card-deco br">🚀</span>
+    <span class="vehicle-display" id="vehicleEmoji">🚗</span>
+    <div class="vehicle-name" id="vehicleName">くるま</div>
+    <div class="question-text" id="questionText">
+      <span id="num1">3</span>
+      <span class="op" id="opSign">＋</span>
+      <span id="num2">2</span>
+      <span class="eq">＝</span>
+      <span class="blank" id="answerBlank">？</span>
+    </div>
+  </div>
+
+  <!-- ヒントボタン（カード外） -->
+  <button class="hint-btn" id="hintBtn" onclick="toggleHint()">💡 ヒント をみる</button>
+
+  <!-- ヒントパネル（カード外・答えの上） -->
+  <div class="hint-panel" id="hintPanel" style="display:none">
+    <div class="hint-dots" id="hintDots"></div>
+    <div id="hintText"></div>
+  </div>
+
+  <!-- 数字パッド -->
+  <div class="numpad-grid" id="numpadGrid">
+    <button class="num-btn digit" onclick="numpadPress('1')">1</button>
+    <button class="num-btn digit" onclick="numpadPress('2')">2</button>
+    <button class="num-btn digit" onclick="numpadPress('3')">3</button>
+    <button class="num-btn digit" onclick="numpadPress('4')">4</button>
+    <button class="num-btn digit" onclick="numpadPress('5')">5</button>
+    <button class="num-btn digit" onclick="numpadPress('6')">6</button>
+    <button class="num-btn digit" onclick="numpadPress('7')">7</button>
+    <button class="num-btn digit" onclick="numpadPress('8')">8</button>
+    <button class="num-btn digit" onclick="numpadPress('9')">9</button>
+    <button class="num-btn del"   onclick="numpadPress('←')">⌫</button>
+    <button class="num-btn digit" onclick="numpadPress('0')">0</button>
+    <button class="num-btn confirm" id="confirmBtn" onclick="numpadPress('✓')" disabled>✓</button>
+  </div>
+
+  <!-- 結果画面 -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <div class="result-title" id="resultTitle">よくできました！</div>
+    <div class="result-score" id="resultScore">⭐ 100てん</div>
+    <div class="result-best"  id="resultBest"></div>
+    <div class="result-rank"  id="resultRank"></div>
+    <button class="retry-btn" onclick="restartGameFromResult()">🔄 もういちど！</button>
+  </div>
+
+</div>
+
+<!-- フィードバックバナー -->
+<div class="feedback-banner" id="feedbackBanner">
+  <span class="feedback-emoji" id="feedbackEmoji">⭕</span>
+  <div class="feedback-text"  id="feedbackText">せいかい！</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
